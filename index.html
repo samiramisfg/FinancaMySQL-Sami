@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Financeiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        /* Menu */
+        .menu {
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .menu button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .menu button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-logout {
+            background-color: #95a5a6;
+            color: white;
+            margin-left: auto;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card .valor {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .card.receber .valor {
+            color: #27ae60;
+        }
+
+        .card.pagar .valor {
+            color: #e74c3c;
+        }
+
+        /* Formulários */
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Tabela */
+        .table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f6fa;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge.receber {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .badge.pagar {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-excluir {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .btn-excluir:hover {
+            background-color: #c0392b;
+        }
+
+        /* Mensagens */
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Login/Cadastro */
+        .auth-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .auth-toggle {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .auth-toggle button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+
+        .auth-toggle button.active {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menu (visível apenas quando logado) -->
+        <div id="menu" class="menu hidden">
+            <button class="btn-primary" onclick="mostrarSecao('dashboard')">Dashboard</button>
+            <button class="btn-success" onclick="mostrarSecao('cadastro-conta')">Nova Conta</button>
+            <button class="btn-primary" onclick="mostrarSecao('lista-contas')">Listar Contas</button>
+            <button class="btn-logout" onclick="logout()">Sair</button>
+        </div>
+
+        <!-- Área de Login/Cadastro -->
+        <div id="auth-area" class="auth-container">
+            <div class="auth-toggle">
+                <button id="btn-login" class="active" onclick="toggleAuth('login')">Login</button>
+                <button id="btn-cadastro" onclick="toggleAuth('cadastro')">Cadastro</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="login-form">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="login-email" placeholder="Digite seu email">
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="login-senha" placeholder="Digite sua senha">
+                </div>
+                <button class="btn-primary" onclick="fazerLogin()" style="width: 100%;">Entrar</button>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="cadastro-form" class="hidden">
+                <h2>Cadastro</h2>
+                <div class="form-group">
+                    <label>Nome:</label>
+                    <input type="text" id="cadastro-nome" placeholder="Digite seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="cadastro-email" placeholder="Digite seu email">
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="cadastro-senha" placeholder="Digite sua senha">
+                </div>
+                <button class="btn-success" onclick="fazerCadastro()" style="width: 100%;">Cadastrar</button>
+            </div>
+
+            <div id="auth-message"></div>
+        </div>
+
+        <!-- Dashboard (visível apenas quando logado) -->
+        <div id="dashboard" class="hidden">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Dashboard</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3>Saldo Total</h3>
+                    <div class="valor" id="saldo-total">R$ 0,00</div>
+                </div>
+                <div class="card receber">
+                    <h3>Total a Receber</h3>
+                    <div class="valor" id="total-receber">R$ 0,00</div>
+                </div>
+                <div class="card pagar">
+                    <h3>Total a Pagar</h3>
+                    <div class="valor" id="total-pagar">R$ 0,00</div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3 style="margin-bottom: 15px;">Resumo Rápido</h3>
+                <p>Total de contas cadastradas: <strong id="total-contas">0</strong></p>
+                <p>Contas pendentes: <strong id="contas-pendentes">0</strong></p>
+            </div>
+        </div>
+
+        <!-- Cadastro de Conta (visível apenas quando logado) -->
+        <div id="cadastro-conta" class="form-container hidden">
+            <h2 style="margin-bottom: 20px;">Nova Conta</h2>
+            
+            <div class="form-group">
+                <label>Descrição:</label>
+                <input type="text" id="conta-descricao" placeholder="Ex: Salário, Aluguel...">
+            </div>
+            
+            <div class="form-group">
+                <label>Valor (R$):</label>
+                <input type="number" id="conta-valor" step="0.01" placeholder="0,00">
+            </div>
+            
+            <div class="form-group">
+                <label>Tipo:</label>
+                <select id="conta-tipo">
+                    <option value="receber">A Receber</option>
+                    <option value="pagar">A Pagar</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Data de Vencimento:</label>
+                <input type="date" id="conta-data">
+            </div>
+            
+            <button class="btn-success" onclick="cadastrarConta()">Cadastrar Conta</button>
+            <div id="conta-message" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- Lista de Contas (visível apenas quando logado) -->
+        <div id="lista-contas" class="table-container hidden">
+            <h2 style="margin-bottom: 20px;">Lista de Contas</h2>
+            
+            <div style="margin-bottom: 15px;">
+                <select id="filtro-tipo" onchange="carregarContas()">
+                    <option value="todos">Todas as contas</option>
+                    <option value="receber">A Receber</option>
+                    <option value="pagar">A Pagar</option>
+                </select>
+            </div>
+
+            <table id="tabela-contas">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Tipo</th>
+                        <th>Vencimento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="contas-lista">
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Nenhuma conta cadastrada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Mensagem geral -->
+        <div id="global-message" class="hidden"></div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let usuarioLogado = null;
+
+        // Funções de UI
+        function toggleAuth(tipo) {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('cadastro-form').classList.add('hidden');
+            document.getElementById('btn-login').classList.remove('active');
+            document.getElementById('btn-cadastro').classList.remove('active');
+            
+            if (tipo === 'login') {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('btn-login').classList.add('active');
+            } else {
+                document.getElementById('cadastro-form').classList.remove('hidden');
+                document.getElementById('btn-cadastro').classList.add('active');
+            }
+        }
+
+        function mostrarSecao(secao) {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('cadastro-conta').classList.add('hidden');
+            document.getElementById('lista-contas').classList.add('hidden');
+            
+            document.getElementById(secao).classList.remove('hidden');
+            
+            if (secao === 'dashboard') {
+                atualizarDashboard();
+            } else if (secao === 'lista-contas') {
+                carregarContas();
+            }
+        }
+
+        function mostrarMensagem(elemento, texto, tipo) {
+            const msgDiv = document.getElementById(elemento);
+            msgDiv.className = `alert ${tipo}`;
+            msgDiv.textContent = texto;
+            msgDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                msgDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Funções de autenticação
+        async function fazerLogin() {
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+
+            if (!email || !senha) {
+                mostrarMensagem('auth-message', 'Preencha todos os campos!', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    usuarioLogado = data.usuario;
+                    document.getElementById('auth-area').classList.add('hidden');
+                    document.getElementById('menu').classList.remove('hidden');
+                    mostrarSecao('dashboard');
+                    mostrarMensagem('global-message', 'Login realizado com sucesso!', 'success');
+                } else {
+                    mostrarMensagem('auth-message', data.mensagem, 'error');
+                }
+            } catch (error) {
+                mostrarMensagem('auth-message', 'Erro ao conectar ao servidor', 'error');
+            }
+        }
+
+        async function fazerCadastro() {
+            const nome = document.getElementById('cadastro-nome').value;
+            const email = document.getElementById('cadastro-email').value;
+            const senha = document.getElementById('cadastro-senha').value;
+
+            if (!nome || !email || !senha) {
+                mostrarMensagem('auth-message', 'Preencha todos os campos!', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/usuario', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    mostrarMensagem('auth-message', 'Cadastro realizado! Faça login.', 'success');
+                    toggleAuth('login');
+                    document.getElementById('cadastro-nome').value = '';
+                    document.getElementById('cadastro-email').value = '';
+                    document.getElementById('cadastro-senha').value = '';
+                } else {
+                    mostrarMensagem('auth-message', data.mensagem, 'error');
+                }
+            } catch (error) {
+                mostrarMensagem('auth-message', 'Erro ao conectar ao servidor', 'error');
+            }
+        }
+
+        function logout() {
+            usuarioLogado = null;
+            document.getElementById('auth-area').classList.remove('hidden');
+            document.getElementById('menu').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('cadastro-conta').classList.add('hidden');
+            document.getElementById('lista-contas').classList.add('hidden');
+            mostrarMensagem('global-message', 'Logout realizado!', 'success');
+        }
+
+        // Funções de contas
+        async function cadastrarConta() {
+            if (!usuarioLogado) return;
+
+            const descricao = document.getElementById('conta-descricao').value;
+            const valor = document.getElementById('conta-valor').value;
+            const tipo = document.getElementById('conta-tipo').value;
+            const data = document.getElementById('conta-data').value;
+
+            if (!descricao || !valor) {
+                mostrarMensagem('conta-message', 'Preencha todos os campos!', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/contas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        descricao,
+                        valor,
+                        tipo,
+                        usuario_id: usuarioLogado.id,
+                        data_vencimento: data || null
+                    })
+                });
+
+                const data_res = await response.json();
+
+                if (data_res.sucesso) {
+                    mostrarMensagem('conta-message', 'Conta cadastrada com sucesso!', 'success');
+                    document.getElementById('conta-descricao').value = '';
+                    document.getElementById('conta-valor').value = '';
+                    document.getElementById('conta-data').value = '';
+                    atualizarDashboard();
+                } else {
+                    mostrarMensagem('conta-message', data_res.mensagem, 'error');
+                }
+            } catch (error) {
+                mostrarMensagem('conta-message', 'Erro ao cadastrar conta', 'error');
+            }
+        }
+
+        async function carregarContas() {
+            if (!usuarioLogado) return;
+
+            const filtro = document.getElementById('filtro-tipo').value;
+
+            try {
+                const response = await fetch(`http://localhost:3000/contas/${usuarioLogado.id}`);
+                const contas = await response.json();
+
+                const tbody = document.getElementById('contas-lista');
+                
+                if (contas.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Nenhuma conta cadastrada</td></tr>';
+                    return;
+                }
+
+                let contasFiltradas = contas;
+                if (filtro !== 'todos') {
+                    contasFiltradas = contas.filter(c => c.tipo === filtro);
+                }
+
+                tbody.innerHTML = contasFiltradas.map(conta => `
+                    <tr>
+                        <td>${conta.descricao}</td>
+                        <td>R$ ${parseFloat(conta.valor).toFixed(2)}</td>
+                        <td><span class="badge ${conta.tipo}">${conta.tipo === 'receber' ? 'A Receber' : 'A Pagar'}</span></td>
+                        <td>${conta.data_vencimento ? new Date(conta.data_vencimento).toLocaleDateString('pt-BR') : '-'}</td>
+                        <td>
+                            <button class="btn-excluir" onclick="excluirConta(${conta.id})">Excluir</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error('Erro ao carregar contas:', error);
+            }
+        }
+
+        async function excluirConta(id) {
+            if (!confirm('Tem certeza que deseja excluir esta conta?')) return;
+
+            try {
+                const response = await fetch(`http://localhost:3000/contas/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    mostrarMensagem('global-message', 'Conta excluída com sucesso!', 'success');
+                    carregarContas();
+                    atualizarDashboard();
+                } else {
+                    mostrarMensagem('global-message', 'Erro ao excluir conta', 'error');
+                }
+            } catch (error) {
+                mostrarMensagem('global-message', 'Erro ao excluir conta', 'error');
+            }
+        }
+
+        async function atualizarDashboard() {
+            if (!usuarioLogado) return;
+
+            try {
+                const response = await fetch(`http://localhost:3000/contas/${usuarioLogado.id}`);
+                const contas = await response.json();
+
+                let totalReceber = 0;
+                let totalPagar = 0;
+                let pendentes = 0;
+
+                contas.forEach(conta => {
+                    if (conta.tipo === 'receber') {
+                        totalReceber += parseFloat(conta.valor);
+                    } else {
+                        totalPagar += parseFloat(conta.valor);
+                    }
+                    if (conta.status === 'pendente') {
+                        pendentes++;
+                    }
+                });
+
+                const saldo = totalReceber - totalPagar;
+
+                document.getElementById('saldo-total').textContent = `R$ ${saldo.toFixed(2)}`;
+                document.getElementById('total-receber').textContent = `R$ ${totalReceber.toFixed(2)}`;
+                document.getElementById('total-pagar').textContent = `R$ ${totalPagar.toFixed(2)}`;
+                document.getElementById('total-contas').textContent = contas.length;
+                document.getElementById('contas-pendentes').textContent = pendentes;
+
+            } catch (error) {
+                console.error('Erro ao atualizar dashboard:', error);
+            }
+        }
+    </script>
+</body>
+</html>
